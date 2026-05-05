@@ -30,14 +30,14 @@
 | Metric | Count |
 |---|---|
 | Total | 7 |
-| 📋 Planned | 7 |
+| 📋 Planned | 6 |
 | 🔨 In Progress | 0 |
-| ✅ Done | 0 |
+| ✅ Done | 1 |
 | 🗄️ Archived | 0 |
 
 | Module | 📋 | 🔨 | ✅ |
 |---|---|---|---|
-| shared | 1 | 0 | 0 |
+| shared | 0 | 0 | 1 |
 | categories | 1 | 0 | 0 |
 | affirmations | 2 | 0 | 0 |
 | dashboard | 1 | 0 | 0 |
@@ -48,22 +48,46 @@
 
 # shared Module
 
-### TASK-20260505-1426 — Phase 0: Setup & Infrastructure 📋
+### TASK-20260505-1426 — Phase 0: Setup & Infrastructure ✅
 
 **Developer**: Thitipat <thitipat007@gmail.com>
 **Spec**: `.claude/context/specs/TASK-20260505-1426.md`
-**Files**: _(TBD — จะ update หลัง /build)_
+**Files**:
+- `app/globals.css` — warm amber/rose/purple design system (Tailwind v4)
+- `app/layout.tsx` — Plus Jakarta Sans + Fraunces + Sarabun fonts, Providers wrapper
+- `app/providers.tsx` — TanStack Query provider + Sonner toaster
+- `lib/env.ts` — zod env validation (DATABASE_URL, DIRECT_URL, NEXTAUTH_SECRET)
+- `lib/api-client.ts` — fetch wrapper with typed ApiError
+- `lib/utils.ts` — cn(), formatDate(), formatTime(), formatNumber()
+- `lib/i18n.ts` — react-i18next config (th default, en fallback)
+- `lib/prisma.ts` — Prisma 7 singleton (PrismaPg adapter)
+- `stores/theme.store.ts` — Zustand dark/light toggle with forceDark/restoreTheme
+- `components/shared/EmptyState.tsx` — generic empty state (3 variants)
+- `components/shared/GradientBlobBackground.tsx` — animated amber/rose/purple blob
+- `components/ui/` — shadcn: button, input, textarea, card, skeleton, label, badge, separator, sonner, sheet, dialog
+- `prisma/schema.prisma` — User, Category, Affirmation, FocusSession models (Prisma 7)
+- `prisma.config.ts` — Prisma 7 datasource config
+- `messages/en/common.json`, `messages/th/common.json`
+- `messages/en/validation.json`, `messages/th/validation.json`
+- `messages/en/errors.json`, `messages/th/errors.json`
+- `.env.example` — template for DATABASE_URL, DIRECT_URL, NEXTAUTH_SECRET
+- `jest.config.mjs`, `jest.setup.ts` — Jest + RTL test setup
+- `tsconfig.json` — strict + noUncheckedIndexedAccess
 
 #### Summary
-- ติดตั้ง dependencies ทั้งหมด (shadcn, TanStack Query, Zustand, zod, react-i18next, Prisma, Auth.js)
-- อัพเดท design system: font (Plus Jakarta Sans + Fraunces), color tokens (rose + purple), gradient blob
-- ตั้งค่า Prisma + Supabase PostgreSQL, สร้าง shared lib (env, api-client, utils, i18n)
+- ติดตั้ง dependencies ครบ (shadcn, TanStack Query, Zustand, zod, react-i18next, Prisma 7, Auth.js)
+- อัพเดท design system: font (Plus Jakarta Sans + Fraunces + Sarabun), warm amber/rose/purple tokens, gradient blob animation
+- ตั้งค่า Prisma 7 (breaking: datasource url ย้ายไป prisma.config.ts, ใช้ PrismaPg adapter)
+- สร้าง shared lib (env, api-client, utils, i18n) และ theme store
 
 #### Changes
 - **2026-05-05** ADDED — Initial spec
+- **2026-05-05** IMPLEMENTED — Full Phase 0 setup (26 tests passing, lint ✅, typecheck ✅)
 
 #### Known Gotchas
-_None_
+- **Prisma 7 breaking change**: `url`/`directUrl` ไม่รองรับใน `datasource` block อีกต่อไป → ต้องใช้ `prisma.config.ts` + `PrismaPg` adapter
+- **prisma generate**: ต้อง run ทุกครั้งที่แก้ schema (`npx prisma generate`)
+- **DB setup**: ต้องใส่ `DATABASE_URL` ใน `.env.local` ก่อนใช้งาน `prisma db push`
 
 ---
 

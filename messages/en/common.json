@@ -1,0 +1,27 @@
+{
+  "save": "Save",
+  "cancel": "Cancel",
+  "delete": "Delete",
+  "edit": "Edit",
+  "add": "Add",
+  "create": "Create",
+  "loading": "Loading...",
+  "next": "Next",
+  "back": "Back",
+  "done": "Done",
+  "confirm": "Confirm",
+  "close": "Close",
+  "search": "Search",
+  "filter": "Filter",
+  "empty": {
+    "default": {
+      "heading": "Nothing here yet",
+      "description": "Get started by creating your first item."
+    }
+  },
+  "error": {
+    "generic": "Something went wrong. Please try again.",
+    "not_found": "Page not found.",
+    "unauthorized": "You must be signed in to do this."
+  }
+}

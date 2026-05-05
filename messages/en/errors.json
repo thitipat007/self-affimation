@@ -1,0 +1,10 @@
+{
+  "unknown": "Something went wrong. Please try again.",
+  "network": "Connection error. Please check your internet connection.",
+  "unauthorized": "You are not authorized to perform this action.",
+  "not_found": "The requested resource was not found.",
+  "user_exists": "An account with this email already exists.",
+  "invalid_credentials": "Invalid email or password.",
+  "session_expired": "Your session has expired. Please sign in again.",
+  "rate_limited": "Too many requests. Please try again later."
+}
