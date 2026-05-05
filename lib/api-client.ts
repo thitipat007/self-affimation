@@ -1,4 +1,9 @@
 import { z } from "zod";
+import {
+  categoryListSchema,
+  categoryResponseSchema,
+  type CategoryInput,
+} from "@/modules/categories/schemas/category.schema";
 
 export class ApiError extends Error {
   constructor(
@@ -40,4 +45,21 @@ async function fetchJson<T>(
 
 export const apiClient = {
   _fetchJson: fetchJson,
+  categories: {
+    list: () => fetchJson("/api/categories", categoryListSchema),
+    create: (input: CategoryInput) =>
+      fetchJson("/api/categories", categoryResponseSchema, {
+        method: "POST",
+        body: JSON.stringify(input),
+      }),
+    update: (id: string, input: CategoryInput) =>
+      fetchJson(`/api/categories/${id}`, categoryResponseSchema, {
+        method: "PATCH",
+        body: JSON.stringify(input),
+      }),
+    remove: (id: string) =>
+      fetchJson(`/api/categories/${id}`, z.object({ ok: z.literal(true) }), {
+        method: "DELETE",
+      }),
+  },
 };

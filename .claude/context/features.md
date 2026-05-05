@@ -30,15 +30,15 @@
 | Metric | Count |
 |---|---|
 | Total | 7 |
-| 📋 Planned | 6 |
+| 📋 Planned | 5 |
 | 🔨 In Progress | 0 |
-| ✅ Done | 1 |
+| ✅ Done | 2 |
 | 🗄️ Archived | 0 |
 
 | Module | 📋 | 🔨 | ✅ |
 |---|---|---|---|
 | shared | 0 | 0 | 1 |
-| categories | 1 | 0 | 0 |
+| categories | 0 | 0 | 1 |
 | affirmations | 2 | 0 | 0 |
 | dashboard | 1 | 0 | 0 |
 | streak | 1 | 0 | 0 |
@@ -93,22 +93,47 @@
 
 # categories Module
 
-### TASK-20260505-1427 — F-01: Category Management 📋
+### TASK-20260505-1427 — F-01: Category Management ✅
 
 **Developer**: Thitipat <thitipat007@gmail.com>
 **Spec**: `.claude/context/specs/TASK-20260505-1427.md`
-**Files**: _(TBD — จะ update หลัง /build)_
+**Files**:
+- `app/page.tsx` — Home RSC (initial load + grid + FAB)
+- `app/api/categories/route.ts` — GET + POST handlers
+- `app/api/categories/[id]/route.ts` — PATCH + DELETE handlers
+- `lib/auth-stub.ts` — `getCurrentUserId()` (mock + upsert)
+- `lib/api-client.ts` — added `categories` namespace
+- `modules/categories/types.ts`
+- `modules/categories/schemas/category.schema.ts`
+- `modules/categories/api/use-categories.ts`
+- `modules/categories/components/CategoryCard.tsx`
+- `modules/categories/components/CategoryGrid.tsx`
+- `modules/categories/components/CategoryFormFields.tsx`
+- `modules/categories/components/AddCategorySheet.tsx`
+- `modules/categories/components/EditCategorySheet.tsx`
+- `modules/categories/components/DeleteCategoryDialog.tsx`
+- `modules/categories/components/AddCategoryFab.tsx`
+- `modules/categories/index.ts`
+- `__tests__/modules/categories/schemas/category.schema.test.ts`
+- `__tests__/modules/categories/components/CategoryCard.test.tsx`
+- `__tests__/modules/categories/components/CategoryGrid.test.tsx`
+- `__tests__/modules/categories/components/DeleteCategoryDialog.test.tsx`
 
 #### Summary
 - ผู้ใช้เห็น category grid บนหน้า Home — glassmorphism card แสดงชื่อ + emoji + count affirmation
-- สร้าง/แก้ไข category ผ่าน bottom sheet, ลบแบบ cascade delete พร้อม confirmation
-- Count อัพเดท real-time ผ่าน TanStack Query cache invalidation
+- สร้าง/แก้ไข category ผ่าน bottom sheet, ลบแบบ cascade delete พร้อม confirmation dialog
+- Count อัพเดท real-time ผ่าน TanStack Query cache invalidation (`['categories']`)
+- ใช้ภาษาไทย hardcode (i18n ถูกตัดออกตามคำสั่ง dev)
 
 #### Changes
 - **2026-05-05** ADDED — Initial spec
+- **2026-05-05** IMPLEMENTED — Phase 1 build (RSC + 4 route handlers + 7 components + 24 tests passing)
 
 #### Known Gotchas
-_Phase 1 ใช้ hardcoded userId — ต้องแก้เมื่อ F-04 (Auth) เสร็จ_
+- **Phase 1 mock auth**: ใช้ `getCurrentUserId()` จาก `lib/auth-stub.ts` ที่ upsert mock user (`mock-user-001`) ก่อน return userId — ต้องแก้เมื่อ F-04 (Auth) เสร็จ
+- **i18n ถูกตัดออก**: text เป็นภาษาไทย hardcode ตามคำสั่ง dev — ถ้าโปรเจคเปิด i18n ภายหลัง ต้อง refactor ไฟล์ใน `modules/categories/components/`
+- **3-dot menu**: ใช้ `@base-ui/react/menu` (มาพร้อม shadcn) ไม่ได้ install `dropdown-menu` shadcn เพิ่ม
+- **Emoji picker**: lazy-load ด้วย `next/dynamic` (`ssr: false`) เพื่อลด initial bundle
 
 ---
 
