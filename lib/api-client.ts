@@ -4,6 +4,12 @@ import {
   categoryResponseSchema,
   type CategoryInput,
 } from "@/modules/categories/schemas/category.schema";
+import {
+  affirmationListSchema,
+  affirmationResponseSchema,
+  type AffirmationInput,
+  type UpdateAffirmationInput,
+} from "@/modules/affirmations/schemas/affirmation.schema";
 
 export class ApiError extends Error {
   constructor(
@@ -59,6 +65,27 @@ export const apiClient = {
       }),
     remove: (id: string) =>
       fetchJson(`/api/categories/${id}`, z.object({ ok: z.literal(true) }), {
+        method: "DELETE",
+      }),
+  },
+  affirmations: {
+    list: (categoryId: string) =>
+      fetchJson(
+        `/api/affirmations?categoryId=${encodeURIComponent(categoryId)}`,
+        affirmationListSchema
+      ),
+    create: (input: AffirmationInput) =>
+      fetchJson("/api/affirmations", affirmationResponseSchema, {
+        method: "POST",
+        body: JSON.stringify(input),
+      }),
+    update: (id: string, input: UpdateAffirmationInput) =>
+      fetchJson(`/api/affirmations/${id}`, affirmationResponseSchema, {
+        method: "PATCH",
+        body: JSON.stringify(input),
+      }),
+    remove: (id: string) =>
+      fetchJson(`/api/affirmations/${id}`, z.object({ ok: z.literal(true) }), {
         method: "DELETE",
       }),
   },

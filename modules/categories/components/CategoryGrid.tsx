@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { useRouter } from "next/navigation";
 import { FolderHeart } from "lucide-react";
 import { EmptyState } from "@/components/shared/EmptyState";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -16,6 +17,7 @@ interface CategoryGridProps {
 }
 
 export function CategoryGrid({ initialData }: CategoryGridProps) {
+  const router = useRouter();
   const { data, isLoading } = useCategories({ initialData });
 
   const [editing, setEditing] = useState<Category | null>(null);
@@ -56,6 +58,7 @@ export function CategoryGrid({ initialData }: CategoryGridProps) {
           <CategoryCard
             key={category.id}
             category={category}
+            onSelect={() => router.push(`/categories/${category.id}`)}
             onEdit={() => setEditing(category)}
             onDelete={() => setDeleting(category)}
           />

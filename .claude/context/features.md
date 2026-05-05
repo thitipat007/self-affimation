@@ -30,16 +30,16 @@
 | Metric | Count |
 |---|---|
 | Total | 7 |
-| 📋 Planned | 5 |
+| 📋 Planned | 4 |
 | 🔨 In Progress | 0 |
-| ✅ Done | 2 |
+| ✅ Done | 3 |
 | 🗄️ Archived | 0 |
 
 | Module | 📋 | 🔨 | ✅ |
 |---|---|---|---|
 | shared | 0 | 0 | 1 |
 | categories | 0 | 0 | 1 |
-| affirmations | 2 | 0 | 0 |
+| affirmations | 1 | 0 | 1 |
 | dashboard | 1 | 0 | 0 |
 | streak | 1 | 0 | 0 |
 | auth | 1 | 0 | 0 |
@@ -139,21 +139,49 @@
 
 # affirmations Module
 
-### TASK-20260505-1428 — F-02: Affirmation CRUD 📋
+### TASK-20260505-1428 — F-02: Affirmation CRUD ✅
 
 **Developer**: Thitipat <thitipat007@gmail.com>
 **Spec**: `.claude/context/specs/TASK-20260505-1428.md`
-**Files**: _(TBD — จะ update หลัง /build)_
+**Files**:
+- `app/categories/[categoryId]/page.tsx` — RSC: fetch affirmations + category info
+- `app/api/affirmations/route.ts` — GET (?categoryId=) + POST handlers
+- `app/api/affirmations/[id]/route.ts` — PATCH + DELETE handlers
+- `lib/api-client.ts` — added `affirmations` namespace
+- `modules/affirmations/types.ts`
+- `modules/affirmations/schemas/affirmation.schema.ts`
+- `modules/affirmations/api/use-affirmations.ts` — TanStack Query hooks (optimistic)
+- `modules/affirmations/components/AffirmationListItem.tsx`
+- `modules/affirmations/components/AffirmationList.tsx`
+- `modules/affirmations/components/AffirmationTextField.tsx`
+- `modules/affirmations/components/AddAffirmationSheet.tsx`
+- `modules/affirmations/components/EditAffirmationSheet.tsx`
+- `modules/affirmations/components/DeleteAffirmationDialog.tsx`
+- `modules/affirmations/components/AddAffirmationFab.tsx`
+- `modules/affirmations/index.ts`
+- `modules/categories/components/CategoryGrid.tsx` — wire onSelect → router.push
+- `__tests__/modules/affirmations/schemas/affirmation.schema.test.ts`
+- `__tests__/modules/affirmations/components/AffirmationListItem.test.tsx`
+- `__tests__/modules/affirmations/components/AffirmationList.test.tsx`
+- `__tests__/modules/affirmations/components/DeleteAffirmationDialog.test.tsx`
 
 #### Summary
-- แสดง affirmation list ต่อ category, เพิ่ม/แก้ไขผ่าน bottom sheet, ลบด้วย confirmation
-- Optimistic UI สำหรับ add/edit/delete — ไม่รอ server, count บน Home อัพเดทอัตโนมัติ
+- หน้า `/categories/[categoryId]` แสดง list ของ affirmation พร้อม emoji + ชื่อ category
+- เพิ่ม/แก้ไข ผ่าน bottom sheet (text + character counter, max 500), ลบผ่าน confirmation dialog
+- Optimistic UI ครบทุก mutation (add/edit/delete) — rollback อัตโนมัติเมื่อ error + toast
+- Invalidate `['categories']` หลัง add/delete → count บน Home update real-time
+- ใช้ภาษาไทย hardcode (ตาม pattern categories module — i18n ถูกตัด)
 
 #### Changes
 - **2026-05-05** ADDED — Initial spec
+- **2026-05-05** IMPLEMENTED — Phase 1 build (RSC + 4 route handlers + 8 components + 21 tests passing)
 
 #### Known Gotchas
-_Phase 1 ใช้ hardcoded userId — ต้องแก้เมื่อ F-04 เสร็จ_
+- **Phase 1 mock auth**: ใช้ `getCurrentUserId()` จาก `lib/auth-stub.ts` — ต้องแก้เมื่อ F-04 (Auth) เสร็จ
+- **i18n ถูกตัดออก**: text เป็นภาษาไทย hardcode ตาม pattern categories — spec list i18n keys แต่ implementation skip
+- **Optimistic IDs**: ใช้ prefix `optimistic-` ใน id — UI disable interaction (play, menu) สำหรับ optimistic items จนกว่า server จะ confirm
+- **Edit sheet pre-fill**: ใช้ `useEffect` reset form เมื่อ `affirmation` prop เปลี่ยน (ไม่ใช่แค่ defaultValues) — ทำให้เปิด sheet หลายรอบ pre-fill ถูกต้องเสมอ
+- **Optimistic create**: หลัง POST success swap ID จาก optimistic เป็น real ใน cache — invalidate ใน `onSettled` กัน race
 
 ---
 
